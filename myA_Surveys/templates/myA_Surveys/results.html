@@ -1,0 +1,10 @@
+<h1>{{ question.question_text }}</h1>
+<p>Total answer: {{ question.mym_answer_set.count }}</p>
+<ul>
+{% for answer in question.mym_answer_set.all %}
+    <li>{{ answer.answer_text }} <small>({{ answer.created_at|date:"d/m/Y H:i" }})</small></li>
+{% empty %}
+    <li>No answer</li>
+{% endfor %}
+</ul>
+<a href="{% url 'myA_Surveys:myu_detail' question.id %}">Back</a>
